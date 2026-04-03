@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: none;
+}
+
+.card.active {
+    display: block;
+}
+
+h2 { color: #ff4d88; }
+p { color: #555; }
+
+button {
+    border: none;
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-pink { background: #ff4d88; color: white; }
+.btn-purple { background: #6c63ff; color: white; }
+
+input {
+    padding: 10px;
+    width: 90%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+#hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div class="card active" id="screen1">
+    <h2>Hello Baby ❤️</h2>
+    <p>Are you ready to take the quiz? 😜</p>
+    <button class="btn-pink" onclick="goTo(2)">Sure baby!</button>
+    <button class="btn-purple" onclick="goTo(3)">Wait</button>
+</div>
+
+<div class="card" id="screen2">
+    <p>Yay! Let's start 💖</p>
+    <button class="btn-pink" onclick="goTo(4)">Continue</button>
+</div>
+
+<div class="card" id="screen3">
+    <p>Please take it for me 🥺❤️</p>
+    <button class="btn-pink" onclick="goTo(4)">Okay</button>
+</div>
+
+<!-- PASSWORD -->
+<div class="card" id="screen4">
+    <h2>Password 🔒</h2>
+    <input type="password" id="password" placeholder="Our word">
+    <button class="btn-pink" onclick="checkPassword()">Submit</button>
+</div>
+
+<div class="card" id="screen5">
+    <h2>Correct 💖</h2>
+    <button class="btn-pink" onclick="startQuiz()">Start Quiz</button>
+</div>
+
+<!-- QUESTIONS -->
+<div class="card" id="screen6">
+<h2>Q1 💖</h2>
+<p>Favorite color?</p>
+<button onclick="answer(false)">Pink</button>
+<button onclick="answer(true)">Blue</button>
+</div>
+
+<div class="card" id="screen7">
+<h2>Q2 💖</h2>
+<p>Favorite food?</p>
+<button onclick="answer(true)">Chicken</button>
+<button onclick="answer(false)">Vegetables</button>
+</div>
+
+<div class="card" id="screen8">
+<h2>Q3 💖</h2>
+<p>Favorite person?</p>
+<button onclick="answer(true)">You ❤️</button>
+<button onclick="answer(false)">Others</button>
+</div>
+
+<div class="card" id="screen9">
+<h2>Q4 💖</h2>
+<p>Happiest when?</p>
+<button onclick="answer(true)">With you</button>
+<button onclick="answer(false)">Alone</button>
+</div>
+
+<div class="card" id="screen10">
+<h2>Q5 💖</h2>
+<p>What I love most?</p>
+<button onclick="answer(true)">You</button>
+<button onclick="answer(false)">Sleep</button>
+</div>
+
+<div class="card" id="screen11">
+<h2>Q6 💖</h2>
+<p>My hobby?</p>
+<button onclick="answer(true)">Talking to you</button>
+<button onclick="answer(false)">TV</button>
+</div>
+
+<div class="card" id="screen12">
+<h2>Q7 💖</h2>
+<p>What I want?</p>
+<button onclick="answer(true)">Your love</button>
+<button onclick="answer(false)">Money</button>
+</div>
+
+<div class="card" id="screen13">
+<h2>Q8 💖</h2>
+<p>I miss?</p>
+<button onclick="answer(true)">You 💕</button>
+<button onclick="answer(false)">Food</button>
+</div>
+
+<div class="card" id="screen14">
+<h2>Q9 💖</h2>
+<p>Makes me smile?</p>
+<button onclick="answer(true)">You</button>
+<button onclick="answer(false)">Memes</button>
+</div>
+
+<div class="card" id="screen15">
+<h2>Q10 💖</h2>
+<p>How much I love you?</p>
+<button onclick="answer(true)">Infinity ♾️</button>
+<button onclick="answer(false)">Little</button>
+</div>
+
+<!-- PHOTO -->
+<div class="card" id="photoScreen">
+<h2>For You 💖</h2>
+<img id="surpriseImg" style="width:100%; border-radius:15px;">
+<p>You got it right 😍</p>
+<button onclick="nextAfterPhoto()">Continue</button>
+</div>
+
+<!-- RESULT -->
+<div class="card" id="screen16">
+<h2>Result 💕</h2>
+<p id="resultText"></p>
+</div>
+
+<!-- CHAT -->
+<div class="card" id="screen17">
+<h2>Message 💬</h2>
+<div id="chatBox"></div>
+</div>
+
+<!-- FINAL -->
+<div class="card" id="finalScreen">
+<h2>I LOVE YOU 💍❤️</h2>
+<p>You are my everything 💖</p>
+<div id="hearts"></div>
+</div>
+
+<script>
+let currentScreen = 6;
+let score = 0;
+
+const photos = ["photo1.jpg","photo2.jpg","photo3.jpg"];
+
+const messages = [
+"Hey baby 💕",
+"I just want to say...",
+"You make me so happy 🥺",
+"I’m lucky to have you 💖",
+"I love you so much ❤️",
+"I miss you so much 🥺"
+];
+
+function goTo(screen){
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+document.getElementById("screen"+screen).classList.add("active");
+}
+
+function checkPassword(){
+if(document.getElementById("password").value.toLowerCase()=="iloveyou"){
+goTo(5);
+}else alert("Wrong password 😢");
+}
+
+function startQuiz(){
+score=0;
+currentScreen=6;
+goTo(currentScreen);
+}
+
+function answer(correct){
+if(correct){score++;showPhoto();}
+else nextQuestion();
+}
+
+function showPhoto(){
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+document.getElementById("photoScreen").classList.add("active");
+document.getElementById("surpriseImg").src=
+photos[Math.floor(Math.random()*photos.length)];
+}
+
+function nextAfterPhoto(){nextQuestion();}
+
+function nextQuestion(){
+currentScreen++;
+if(currentScreen<=15) goTo(currentScreen);
+else showResult();
+}
+
+function showResult(){
+goTo(16);
+document.getElementById("resultText").innerText="Score: "+score+"/10 💖";
+setTimeout(startChat,2000);
+}
+
+function startChat(){
+goTo(17);
+let box=document.getElementById("chatBox");
+box.innerHTML="";
+let i=0;
+
+function send(){
+if(i<messages.length){
+let msg=document.createElement("p");
+msg.innerText=messages[i];
+msg.style.background="#ffe6ea";
+msg.style.padding="8px";
+msg.style.borderRadius="10px";
+box.appendChild(msg);
+i++;
+setTimeout(send,1000);
+}else setTimeout(showFinal,2000);
+}
+send();
+}
+
+function showFinal(){
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+document.getElementById("finalScreen").classList.add("active");
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerText="💖";
+heart.style.position="absolute";
+heart.style.left=Math.random()*100+"%";
+heart.style.top="100%";
+document.body.appendChild(heart);
+let move=setInterval(()=>{
+heart.style.top=(parseFloat(heart.style.top)-1)+"%";
+},50);
+setTimeout(()=>{clearInterval(move);heart.remove();},3000);
+},300);
+}
+</script>
+
+</body>
+</html>
